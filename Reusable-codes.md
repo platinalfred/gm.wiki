@@ -49,7 +49,7 @@
 
 Application of the variables to the select elements
  
-     data-bind='options: districtsList'
-     data-bind='options: filteredCountiesList'
-     data-bind='options: filteredSCountiesList'
-     data-bind='options: filteredParishesList'
+     data-bind='options: districtsList, optionsText: "district_name", optionsCaption: "Select distict...", optionsAfterRender: setOptionValue("id"), value: district'
+     data-bind='options: filteredCountiesList, optionsText: "county_name", optionsCaption: "Select county...", optionsAfterRender: setOptionValue("id"), value: county'
+     data-bind='options: filteredSCountiesList, optionsText: "subcounty_name", optionsCaption: "Select subcounty...", optionsAfterRender: setOptionValue("id"), value: scounty'
+     data-bind='options: filteredParishesList, optionsText: "parish_name", optionsCaption: "Select parish...", optionsAfterRender: setOptionValue("id"), value: parish'
