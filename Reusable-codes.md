@@ -53,3 +53,40 @@ Application of the variables to the select elements
      data-bind='options: filteredCountiesList, optionsText: "county_name", optionsCaption: "Select county...", optionsAfterRender: setOptionValue("id"), value: county'
      data-bind='options: filteredSCountiesList, optionsText: "subcounty_name", optionsCaption: "Select subcounty...", optionsAfterRender: setOptionValue("id"), value: scounty'
      data-bind='options: filteredParishesList, optionsText: "parish_name", optionsCaption: "Select parish...", optionsAfterRender: setOptionValue("id"), value: parish'
+
+## Knockout Code to delete a displayed object via HTML
+Below code is the html markup together with the KO data-binds
+
+`<a href='#' data-bind="confirmClick: { message: 'Are you sure?', click: $root.removePhoto }" class="pull-right" title="Delete this photo">`
+
+** Note the confirmClick databind, that has been defined below **
+
+`ko.bindingHandlers.confirmClick = {
+    init: function(element, valueAccessor, allBindings, viewModel) {
+        var value = valueAccessor();
+        var message = ko.unwrap(value.message);
+        var click = value.click;
+        ko.applyBindingsToNode(element, { click: function () {
+            if (confirm(message))
+                return click.apply(this, Array.prototype.slice.apply(arguments));
+        }}, viewModel);
+    }
+}`
+
+**And the removePhoto function (which may be within your viewmodel declaration)**
+
+`self.removePhoto = function(class_photo) {
+		//first delete from the server, if successful, then delete from the local copy of the array
+		$.ajax({
+			url:'<?php echo site_url("training/del_photo");?>',
+			type:'post',
+			data:{id:class_photo.id},
+			dataType:'json',
+			success:function(result){
+				if( result.success )
+					self.classPhotos.remove(class_photo); //this is your items list array
+				else
+					alert("Photo could not be deleted");
+			}			
+		});
+	};`
