@@ -59,7 +59,7 @@ Below code is the html markup together with the KO data-binds
 
 `<a href='#' data-bind="confirmClick: { message: 'Are you sure?', click: $root.removePhoto }" class="pull-right" title="Delete this photo">`
 
-** Note the confirmClick databind, that has been defined below **
+**Note the confirmClick databind, that has been defined below**
 
 `ko.bindingHandlers.confirmClick = {
     init: function(element, valueAccessor, allBindings, viewModel) {
